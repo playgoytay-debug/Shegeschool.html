@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shege Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--brand:#0a7c5a;--brand-ink:#fff;--soft:#e7f4ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1114;--card:#151c21;--ink:#f1f5f9;--mute:#94a3b8;--line:#25303a;--brand:#34c38f;--brand-ink:#04251a;--soft:#12271f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1114;--card:#151c21;--ink:#f1f5f9;--mute:#94a3b8;--line:#25303a;--brand:#34c38f;--brand-ink:#04251a;--soft:#12271f}
+html{scroll-padding-top:120px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Ethiopic",system-ui,sans-serif;line-height:1.5}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.nav{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;margin-right:auto}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mute);padding:7px 11px;font-weight:600}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.cartbtn{position:relative;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 13px;font-weight:600;display:flex;gap:7px;align-items:center}
+.badge{background:var(--brand);color:var(--brand-ink);border-radius:999px;font-size:.75rem;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:500;white-space:nowrap}
+.cat[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:20ch}
+.hero p{color:var(--mute);margin-top:8px;max-width:52ch}
+.sw{margin:16px 0 18px;position:relative}
+.sw input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 16px}
+main.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;padding-bottom:50px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:4rem;background:var(--soft)}
+.pb{padding:14px 15px 15px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pb .c{font-size:.8rem;color:var(--brand);font-weight:600}
+.pb h3{font-size:1.02rem;font-weight:700}
+.pb .n{font-size:.88rem;color:var(--mute)}
+.pr{font-weight:800;font-size:1.12rem;margin-top:auto;padding-top:10px}
+.add{margin-top:10px;border:0;background:var(--ink);color:var(--card);border-radius:10px;padding:10px;font-weight:600}
+.add.ok{background:var(--brand);color:var(--brand-ink)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+footer{border-top:1px solid var(--line);background:var(--card);padding:22px 0 30px;color:var(--mute);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer a{color:var(--brand);font-weight:700;text-decoration:none}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.shade.open{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
+aside.open{transform:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h2{font-size:1.25rem}
+.x{border:0;background:none;color:var(--ink);font-size:1.7rem;line-height:1}
+.items{flex:1;overflow:auto;margin:10px 0}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .e{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.6rem}
+.row .t{flex:1;font-weight:600;font-size:.95rem}
+.row .t small{display:block;color:var(--mute);font-weight:400}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin:6px 0 12px}
+.f input{width:100%;margin-bottom:8px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.send{width:100%;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);padding:13px;font-weight:700}
+.err{color:#dc2626;font-size:.88rem;min-height:1.3em;margin-bottom:4px}
+.pic{position:relative}
+.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:1.15rem;line-height:1}
+.heart[aria-pressed="true"]{color:#e11d48}
+#acct{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:40;padding:18px}
+.modal.open{display:grid}
+.mcard{position:relative;background:var(--card);border-radius:16px;padding:22px;width:min(380px,100%)}
+.mcard .x{position:absolute;top:10px;right:14px}
+.mcard h2{margin-bottom:12px;font-size:1.25rem}
+.mcard input{width:100%;margin-bottom:8px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mnote{color:var(--mute);margin-bottom:10px;font-size:.92rem}
+.codeout{font-size:1.9rem;font-weight:800;letter-spacing:.2em;text-align:center;margin:12px 0}
+[hidden]{display:none!important}
+.send+.send{margin-top:8px;background:var(--ink);color:var(--card)}
+.link{border:0;background:none;color:var(--brand);font-weight:600;margin-top:10px;width:100%}
+@media (max-width:520px){.nav{gap:6px}.cartbtn{padding:7px 9px}.lang button{padding:7px 8px}.logo{font-size:1rem}.mark{display:none}#acct{max-width:80px}}
+@media (prefers-reduced-motion:reduce){aside,.shade{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="wrap">
+  <div class="nav">
+   <div class="logo"><span class="mark">S</span>Shege Market</div>
+   <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="tg" aria-pressed="false">ትግ</button></div>
+   <button class="cartbtn" id="acct"></button>
+   <button class="cartbtn" id="opencart"><span id="lcart">Cart</span><span class="badge" id="cnt">0</span></button>
+  </div>
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+ </div>
+</div>
+
+<div class="wrap">
+ <section class="hero"><h1 id="h1"></h1><p id="sub"></p></section>
+ <div class="sw"><input id="q" type="search"></div>
+ <main class="grid" id="grid"></main>
+</div>
+
+<footer><div class="wrap"><span id="fnote"></span><a id="wa" target="_blank" rel="noopener">WhatsApp 0979 706 427</a></div></footer>
+
+<div class="shade" id="shade"></div>
+<aside id="cart" aria-label="Cart">
+ <div class="top"><h2 id="ctitle"></h2><button class="x" id="closecart" aria-label="Close">&times;</button></div>
+ <div class="items" id="items"></div>
+ <div class="total"><span id="ltotal"></span><span id="total"></span></div>
+ <div class="f"><input id="name" autocomplete="name"><input id="phone" autocomplete="tel" inputmode="tel"><input id="addr" autocomplete="street-address"></div>
+ <p class="err" id="err" role="alert"></p>
+ <button class="send" id="send"></button>
+</aside>
+<div class="modal" id="modal"><div class="mcard" role="dialog" aria-modal="true"><button class="x" id="mclose" aria-label="Close">&times;</button><div id="mbody"></div></div></div>
+
+<script>
+var SHOP="Shege Market", WA="251979706427";
+var T={
+en:{all:"All",Shoes:"Shoes",Clothes:"Clothes",Electronics:"Electronics",Watches:"Watches",Cars:"Cars",Houses:"Houses",
+ h1:"Quality shoes, cars, homes and more",sub:"Choose what you need, add it to your cart and send your order to us on WhatsApp.",
+ search:"Search products",add:"Add to cart",added:"Added",cart:"Cart",your:"Your cart",total:"Total",
+ name:"Your name",phone:"Phone number",addr:"City / delivery address",send:"Send order on WhatsApp",
+ empty:"Your cart is empty. Add something you like.",none:"No products found. Try another category.",
+ e1:"Add at least one product to your cart.",e2:"Enter your name, phone number and address.",
+ foot:"Order on WhatsApp. We reply fast.",cur:"Birr",rm:"Remove one",ad:"Add one",
+ saved:"Saved",signin:"Log in",signup:"Create account",logout:"Log out",hi:"Hello",pw:"Password (6+ characters)",haveacc:"Already have an account? Log in",noacc:"New here? Create an account",wrong:"Wrong phone number or password.",exists:"An account with this phone number already exists.",badphone:"Enter a valid phone number.",shortpw:"Password must be at least 6 characters.",needname:"Enter your name.",loginfirst:"Log in or create an account to save products.",savedempty:"No saved products yet. Tap the heart on any product.",fav:"Save product",pend:"Waiting for approval",pendnote:"Your account is created. Request your approval code on WhatsApp, then enter it below.",reqwa:"Request code on WhatsApp",code:"Approval code",verify:"Activate account",email:"Email",bademail:"Enter a valid email address.",sendmail:"Send code by email",mailsub:"Your approval code",badcode:"Wrong approval code.",owner:"Owner: approval code",gen:"Generate code",codefor:"Code for"},
+tg:{all:"ኩሉ",Shoes:"ሳእኒ",Clothes:"ክዳውንቲ",Electronics:"ኤሌክትሮኒክስ",Watches:"ሰዓታት",Cars:"መካይን",Houses:"ገዛውቲ",
+ h1:"ጽቡቕ ሳእኒ፣ መካይን፣ ገዛውን ካልእን",sub:"ዝደለኻዮ ምረጽ፣ ናብ ዘንቢል ወስኽ፣ ትእዛዝካ ብዋትስኣፕ ሰድደልና።",
+ search:"ምርቲ ደሊ",add:"ናብ ዘንቢል ወስኽ",added:"ተወሲኹ",cart:"ዘንቢል",your:"ዘንቢልካ",total:"ድምር",
+ name:"ስምካ",phone:"ተሌፎን ቁጽሪ",addr:"ከተማ / ኣድራሻ",send:"ትእዛዝ ብዋትስኣፕ ለኣኽ",
+ empty:"ዘንቢልካ ባዶ እዩ። ዝፈተኻዮ ወስኽ።",none:"ዝተረኸበ ምርቲ የለን። ካልእ ምድብ ፈትን።",
+ e1:"ቢያንስ ሓደ ምርቲ ወስኽ።",e2:"ስምካ፣ ተሌፎንካን ኣድራሻካን ኣእቱ።",
+ foot:"ብዋትስኣፕ ኣዝዙ። ንቕልጡፍ ንምላሽ።",cur:"ብር",rm:"ሓደ ኣልግስ",ad:"ሓደ ወስኽ",
+ saved:"ዝተዓቀቡ",signin:"ኣትው",signup:"ሕሳብ ክፈት",logout:"ውጻእ",hi:"ሰላም",pw:"መሕለፊ ቃል (6+ ፊደላት)",haveacc:"ሕሳብ ኣለካ? ኣትው",noacc:"ሓዲሽ ዲኻ? ሕሳብ ክፈት",wrong:"ተሌፎን ወይ መሕለፊ ቃል ግጉይ እዩ።",exists:"ብዚ ተሌፎን ሕሳብ ኣቐዲሙ ኣሎ።",badphone:"ቅኑዕ ተሌፎን ቁጽሪ ኣእቱ።",shortpw:"መሕለፊ ቃል ብውሑዱ 6 ፊደላት ይኹን።",needname:"ስምካ ኣእቱ።",loginfirst:"ምርቲ ንምዕቃብ ኣትው ወይ ሕሳብ ክፈት።",savedempty:"ገና ዝተዓቀበ ምርቲ የለን። ኣብ ዝኾነ ምርቲ ዘሎ ልቢ ጠውቕ።",fav:"ምርቲ ዕቀብ",pend:"ምጽዳቕ ይጽበ ኣሎ",pendnote:"ሕሳብካ ተፈጠርኢ። ናይ ምጽዳቕ ኮድ ብዋትስኣፕ ሕተት። ድሕሪኡ ኣብዚ ኣእቱ።",reqwa:"ኮድ ብዋትስኣፕ ሕተት",code:"ናይ ምጽዳቕ ኮድ",verify:"ሕሳብ ኣጽድቅ",email:"ኢሜይል",bademail:"ቅኑዕ ኢሜይል ኣድራሻ ኣእቱ።",sendmail:"ኮድ ብኢሜይል ለኣኽ",mailsub:"ናይ ምስክር ኮድካ",badcode:"ኮድ ግጉይ እዩ።",owner:"ወናኒ: ናይ ምጽዳቕ ኮድ",gen:"ኮድ ፍጠር",codefor:"ኮድ ን"}
+};
+var P=[
+{id:1,c:"Shoes",en:"Leather Sneakers",tg:"ናይ ቆርበት ሳእኒ",ne:"Sizes 38–45",nt:"መጠን 38–45",p:3500,e:"👟"},
+{id:2,c:"Shoes",en:"Running Shoes",tg:"ናይ ሩጽ ሳእኒ",ne:"Light and breathable",nt:"ቀሊልን ንፋስ ዝሓልፎን",p:4200,e:"🏃"},
+{id:3,c:"Shoes",en:"Formal Shoes",tg:"ወግዓዊ ሳእኒ",ne:"Genuine leather",nt:"ቁም ነገር ቆርበት",p:5000,e:"👞"},
+{id:4,c:"Clothes",en:"Cotton T-Shirt",tg:"ናይ ጥጥ ቲሸርት",ne:"S, M, L, XL",nt:"S, M, L, XL",p:800,e:"👕"},
+{id:5,c:"Clothes",en:"Men's Suit",tg:"ናይ ተባዕታይ ሱፍ",ne:"Two-piece, tailored fit",nt:"ክልተ ክፋል",p:9500,e:"🤵"},
+{id:6,c:"Clothes",en:"Dress",tg:"ቀሚስ",ne:"Traditional and modern",nt:"ባህላውን ዘመናውን",p:3800,e:"👗"},
+{id:7,c:"Electronics",en:"Smartphone",tg:"ስማርት ተሌፎን",ne:"128 GB, dual SIM",nt:"128 GB፣ ክልተ ሲም",p:28000,e:"📱"},
+{id:8,c:"Electronics",en:"Laptop",tg:"ላፕቶፕ",ne:"15 inch, 8 GB RAM",nt:"15 ኢንች፣ 8 GB RAM",p:55000,e:"💻"},
+{id:9,c:"Electronics",en:"Wireless Headphones",tg:"ዋየርለስ ሄድፎን",ne:"20-hour battery",nt:"20 ሰዓት ባተሪ",p:3200,e:"🎧"},
+{id:10,c:"Watches",en:"Classic Steel Watch",tg:"ክላሲክ ሰዓት",ne:"Water resistant",nt:"ማይ ዘይሓልፎ",p:7800,e:"⌚"},
+{id:11,c:"Watches",en:"Smart Watch",tg:"ስማርት ሰዓት",ne:"Heart rate and steps",nt:"ምትን ስጉምትን ይቆጽር",p:6500,e:"⌚"},
+{id:12,c:"Cars",en:"Toyota Corolla 2015",tg:"ቶዮታ ኮሮላ 2015",ne:"Automatic, 98,000 km",nt:"ኦቶማቲክ፣ 98,000 ኪ.ሜ",p:1450000,e:"🚗"},
+{id:13,c:"Cars",en:"Hyundai Tucson 2018",tg:"ሁንዳይ ቱሳን 2018",ne:"SUV, well maintained",nt:"SUV፣ ጽቡቕ ዝተሓለወ",p:2600000,e:"🚙"},
+{id:14,c:"Houses",en:"3-Bedroom House",tg:"ገዛ ብ3 መደቀሲ ክፍሊ",ne:"Garden and parking",nt:"ጉጅለን ፓርኪንግን",p:6500000,e:"🏡"},
+{id:15,c:"Houses",en:"2-Bedroom Apartment",tg:"ኣፓርታማ ብ2 መደቀሲ ክፍሊ",ne:"City centre, 4th floor",nt:"ማእከል ከተማ፣ 4ይ ደርቢ",p:3900000,e:"🏢"}
+];
+var CATS=["all","Shoes","Clothes","Electronics","Watches","Cars","Houses","saved"];
+var L="en",cat="all",cart={};
+function $(i){return document.getElementById(i)}
+function tx(k){return T[L][k]}
+function money(n){return n.toLocaleString("en-US")+" "+tx("cur")}
+try{L=localStorage.getItem("lang")||"en";if(!T[L])L="en";cart=JSON.parse(localStorage.getItem("cart")||"{}")||{}}catch(e){}
+function save(){try{localStorage.setItem("cart",JSON.stringify(cart));localStorage.setItem("lang",L)}catch(e){}}
+function find(id){return P.filter(function(x){return x.id==id})[0]}
+
+function text(){
+ document.documentElement.lang=L==="tg"?"ti":"en";
+ $("h1").textContent=tx("h1");$("sub").textContent=tx("sub");$("q").placeholder=tx("search");
+ $("lcart").textContent=tx("cart");$("ctitle").textContent=tx("your");$("ltotal").textContent=tx("total");
+ $("name").placeholder=tx("name");$("phone").placeholder=tx("phone");$("addr").placeholder=tx("addr");
+ $("send").textContent=tx("send");$("fnote").textContent=tx("foot");$("err").textContent="";
+ $("wa").href="https://wa.me/"+WA;if(window.acctUI)acctUI();
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===L)});
+ $("cats").innerHTML=CATS.map(function(c){return '<button class="cat" data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+tx(c)+'</button>'}).join("");
+}
+function grid(){
+ var s=$("q").value.toLowerCase();
+ var list=P.filter(function(p){return (cat==="all"||(cat==="saved"?favs().indexOf(p.id)>-1:p.c===cat))&&(p.en+" "+p.tg).toLowerCase().indexOf(s)>-1});
+ $("grid").innerHTML=list.length?list.map(function(p){
+  return '<article class="p"><div class="pic"><span aria-hidden="true">'+p.e+'</span><button class="heart" data-fav="'+p.id+'" aria-pressed="'+(favs().indexOf(p.id)>-1)+'" aria-label="'+tx("fav")+'">'+(favs().indexOf(p.id)>-1?"♥":"♡")+'</button></div><div class="pb"><span class="c">'+tx(p.c)+'</span><h3>'+p[L]+'</h3><span class="n">'+(L==="tg"?p.nt:p.ne)+'</span><div class="pr">'+money(p.p)+'</div><button class="add" data-add="'+p.id+'">'+tx("add")+'</button></div></article>';
+ }).join(""):'<p class="empty">'+tx(cat==="saved"?"savedempty":"none")+'</p>';
+}
+function render(){
+ var ids=Object.keys(cart),t=0,n=0;
+ $("items").innerHTML=ids.length?ids.map(function(id){
+  var p=find(id);if(!p)return"";var k=cart[id];t+=p.p*k;n+=k;
+  return '<div class="row"><div class="e">'+p.e+'</div><div class="t">'+p[L]+'<small>'+money(p.p)+'</small></div><div class="q"><button data-d="'+id+'" aria-label="'+tx("rm")+'">−</button><span>'+k+'</span><button data-u="'+id+'" aria-label="'+tx("ad")+'">+</button></div></div>';
+ }).join(""):'<p class="empty">'+tx("empty")+'</p>';
+ $("cnt").textContent=n;$("total").textContent=money(t);save();
+}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
+function openCart(o){$("cart").classList.toggle("open",o);$("shade").classList.toggle("open",o)}
+
+document.querySelector(".lang").addEventListener("click",function(e){var l=e.target.getAttribute("data-l");if(l){L=l;text();grid();render()}});
+$("cats").addEventListener("click",function(e){var c=e.target.getAttribute("data-c");if(c){if(c==="saved"&&!me){modal("in",true);return}cat=c;text();grid()}});
+$("q").addEventListener("input",grid);
+$("grid").addEventListener("click",function(e){var a=e.target.getAttribute("data-add");if(a){change(a,1);var b=e.target;b.textContent=tx("added");b.classList.add("ok");setTimeout(function(){b.textContent=tx("add");b.classList.remove("ok")},900)}});
+$("items").addEventListener("click",function(e){var d=e.target.getAttribute("data-d"),u=e.target.getAttribute("data-u");if(d)change(d,-1);if(u)change(u,1)});
+$("opencart").onclick=function(){openCart(true)};
+$("closecart").onclick=$("shade").onclick=function(){openCart(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openCart(false)});
+$("send").onclick=function(){
+ var ids=Object.keys(cart),nm=$("name").value.trim(),ph=$("phone").value.trim(),ad=$("addr").value.trim();
+ if(!ids.length){$("err").textContent=tx("e1");return}
+ if(!nm||!ph||!ad){$("err").textContent=tx("e2");return}
+ $("err").textContent="";
+ var t=0,lines=ids.map(function(id){var p=find(id);t+=p.p*cart[id];return "• "+p.en+" x"+cart[id]+" = "+(p.p*cart[id]).toLocaleString("en-US")+" Birr"});
+ var msg="New order - "+SHOP+"\n\n"+lines.join("\n")+"\n\nTotal: "+t.toLocaleString("en-US")+" Birr\n\nName: "+nm+"\nPhone: "+ph+"\nAddress: "+ad;
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+};
+/* ---- accounts (stored on this device) ---- */
+var users={},me=null;
+try{users=JSON.parse(localStorage.getItem("users")||"{}")||{};me=localStorage.getItem("me")}catch(e){}
+if(me&&!users[me])me=null;
+function sv(){try{localStorage.setItem("users",JSON.stringify(users));if(me)localStorage.setItem("me",me);else localStorage.removeItem("me")}catch(e){}}
+function favs(){return me?users[me].favs:[]}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hash(pw,salt){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+pw)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function acctUI(){$("acct").textContent=me?"👤 "+users[me].name.split(" ")[0]:"👤 "+tx("signin")}
+function closeModal(){$("modal").classList.remove("open")}
+function modal(mode,note){
+ var up=mode==="up",b;
+ if(me){b='<h2>'+tx("hi")+', '+esc(users[me].name)+'</h2><p class="mnote">'+favs().length+' '+tx("saved")+'</p><button class="send" id="mout">'+tx("logout")+'</button>'}
+ else{b='<h2>'+tx(up?"signup":"signin")+'</h2>'+(note?'<p class="mnote">'+tx("loginfirst")+'</p>':'')+(up?'<input id="mn" placeholder="'+tx("name")+'" autocomplete="name">':'')+(up?'<input id="mem" type="email" placeholder="'+tx("email")+'" autocomplete="email">':'')+'<input id="mp" placeholder="'+tx("phone")+'" inputmode="tel" autocomplete="tel"><input id="mw" type="password" placeholder="'+tx("pw")+'" autocomplete="'+(up?"new-password":"current-password")+'"><p class="err" id="merr" role="alert"></p><button class="send" id="mgo" data-m="'+mode+'">'+tx(up?"signup":"signin")+'</button><button class="link" id="mtog" data-m="'+(up?"in":"up")+'">'+tx(up?"haveacc":"noacc")+'</button>'}
+ $("mbody").innerHTML=b;$("modal").classList.add("open");
+}
+function done(){sv();closeModal();acctUI();if(!$("name").value)$("name").value=users[me].name;if(!$("phone").value)$("phone").value=me;grid()}
+$("acct").onclick=function(){modal("in")};
+$("mclose").onclick=closeModal;
+$("modal").addEventListener("click",function(e){if(e.target===$("modal"))closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+$("mbody").addEventListener("click",function(e){
+ var id=e.target.id;
+ if(id==="mout"){me=null;sv();closeModal();if(cat==="saved")cat="all";text();grid()}
+ else if(id==="mtog"){modal(e.target.getAttribute("data-m"))}
+ else if(id==="mgo"){
+  var up=e.target.getAttribute("data-m")==="up",ph=$("mp").value.replace(/[\s-]/g,""),pw=$("mw").value,nm=up?$("mn").value.trim():"",er=$("merr");
+  if(up&&!nm){er.textContent=tx("needname");return}
+  var em=up?$("mem").value.trim():"";
+  if(up&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent=tx("bademail");return}
+  if(!/^\+?\d{9,15}$/.test(ph)){er.textContent=tx("badphone");return}
+  if(pw.length<6){er.textContent=tx("shortpw");return}
+  if(up){
+   if(users[ph]){er.textContent=tx("exists");return}
+   var salt=Math.random().toString(36).slice(2);
+   hash(pw,salt).then(function(h){users[ph]={name:nm,salt:salt,hash:h,favs:[],email:em};me=ph;done()});
+  }else{
+   var u=users[ph];if(!u){er.textContent=tx("wrong");return}
+   hash(pw,u.salt).then(function(h){if(h!==u.hash){er.textContent=tx("wrong");return}me=ph;done()});
+  }
+ }
+});
+$("grid").addEventListener("click",function(e){
+ var f=e.target.closest("[data-fav]");if(!f)return;
+ if(!me){modal("in",true);return}
+ var id=+f.getAttribute("data-fav"),a=users[me].favs,i=a.indexOf(id);
+ if(i>-1)a.splice(i,1);else a.push(id);
+ sv();grid();
+});
+if(me){$("name").value=users[me].name;$("phone").value=me}
+acctUI();text();grid();render();
+</script>
+</body>
+</html>
